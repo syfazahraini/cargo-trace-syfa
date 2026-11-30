@@ -1,0 +1,72 @@
+<?php
+
+return [
+    'accepted' => ':attribute harus diterima.',
+    'after' => ':attribute harus berupa tanggal setelah :date.',
+    'after_or_equal' => ':attribute harus berupa tanggal setelah atau sama dengan :date.',
+    'alpha_num' => ':attribute hanya boleh berisi huruf dan angka.',
+    'array' => ':attribute harus berupa array.',
+    'between' => [
+        'numeric' => ':attribute harus di antara :min dan :max.',
+        'string' => ':attribute harus di antara :min dan :max karakter.',
+    ],
+    'boolean' => 'Isian :attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'different' => ':attribute dan :other harus berbeda.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'enum' => ':attribute yang dipilih tidak valid.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'gt' => [
+        'numeric' => ':attribute harus lebih besar dari :value.',
+        'string' => ':attribute harus lebih dari :value karakter.',
+    ],
+    'gte' => [
+        'numeric' => ':attribute harus lebih besar atau sama dengan :value.',
+        'string' => ':attribute harus minimal :value karakter.',
+    ],
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'max' => [
+        'numeric' => ':attribute tidak boleh lebih dari :max.',
+        'string' => ':attribute tidak boleh lebih dari :max karakter.',
+        'array' => ':attribute tidak boleh memiliki lebih dari :max item.',
+    ],
+    'min' => [
+        'numeric' => ':attribute minimal :min.',
+        'string' => ':attribute minimal :min karakter.',
+        'array' => ':attribute minimal memiliki :min item.',
+    ],
+    'numeric' => ':attribute harus berupa angka.',
+    'required' => ':attribute wajib diisi.',
+    'required_with' => ':attribute wajib diisi jika :values diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah digunakan.',
+    'password' => [
+        'letters' => ':attribute harus mengandung setidaknya satu huruf.',
+        'mixed' => ':attribute harus mengandung huruf besar dan huruf kecil.',
+        'numbers' => ':attribute harus mengandung setidaknya satu angka.',
+        'symbols' => ':attribute harus mengandung setidaknya satu simbol.',
+    ],
+
+    'custom' => [],
+
+    'attributes' => [
+        'name' => 'nama', 'email' => 'email', 'password' => 'password', 'company' => 'perusahaan', 'role' => 'peran',
+        'shipment_number' => 'nomor pengiriman', 'customer_id' => 'pelanggan', 'carrier_id' => 'carrier',
+        'origin_id' => 'asal', 'destination_id' => 'tujuan', 'operator_id' => 'operator',
+        'transport_mode' => 'moda transportasi', 'cargo_type' => 'jenis kargo', 'weight_kg' => 'berat',
+        'volume_cbm' => 'volume', 'expected_departure_at' => 'jadwal berangkat', 'expected_arrival_at' => 'jadwal tiba',
+        'estimated_arrival_at' => 'perkiraan tiba', 'notes' => 'catatan', 'status' => 'status',
+        'items' => 'barang', 'items.*.description' => 'deskripsi barang', 'items.*.quantity' => 'jumlah barang',
+        'items.*.weight_kg' => 'berat barang',
+        'event_type' => 'jenis event', 'occurred_at' => 'waktu kejadian', 'location_id' => 'lokasi',
+        'location_name' => 'nama tempat', 'latitude' => 'lintang', 'longitude' => 'bujur', 'description' => 'deskripsi',
+        'type' => 'jenis', 'severity' => 'tingkat keparahan', 'resolution_note' => 'catatan penyelesaian',
+        'code' => 'kode', 'mode' => 'moda', 'contact_email' => 'email kontak', 'city' => 'kota', 'country' => 'negara',
+        'is_active' => 'status aktif', 'q' => 'pencarian', 'date_from' => 'tanggal mulai', 'date_to' => 'tanggal akhir',
+        'delay' => 'keterlambatan', 'sort' => 'urutan', 'direction' => 'arah', 'per_page' => 'jumlah per halaman',
+        'delay_low_max_hours' => 'batas tingkat rendah', 'delay_medium_max_hours' => 'batas tingkat sedang',
+        'delay_threshold_hours' => 'ambang peringatan kelompok',
+    ],
+];
