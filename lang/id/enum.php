@@ -30,4 +30,5 @@ return [
     'REQUEST' => 'Permintaan',
     'PROCESSING' => 'Diproses',
     'AWAITING_DEPARTURE' => 'Belum berangkat', 'DEPARTED' => 'Sudah berangkat', 'ARRIVED_TRANSIT' => 'Tiba di titik transit', 'ARRIVED_DESTINATION' => 'Sudah sampai di tujuan',
+    'AT_AIRPORT' => 'Berada di bandara', 'AT_SORTING_CENTER' => 'Di pusat penyortiran', 'EN_ROUTE' => 'Barang sedang di jalan',
 ];

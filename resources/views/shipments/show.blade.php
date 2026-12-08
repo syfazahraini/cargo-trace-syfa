@@ -184,7 +184,7 @@
                     <h2 class="font-display text-lg font-bold">{{ __('Add tracking event') }}</h2>
                     <label class="block text-sm font-medium">{{ __('Event type') }}
                         <select name="event_type" required class="{{ $input }}">
-                            @foreach (array_diff(App\Models\TrackingEvent::types(), $shipment->transport_mode->value === 'SEA' ? [] : ['DEPARTED_PORT', 'ARRIVED_PORT']) as $t)<option value="{{ $t }}" @selected(old('event_type') === $t)>{{ App\Support\Label::of($t) }}</option>@endforeach
+                            @foreach (array_diff(App\Models\TrackingEvent::types(), array_merge($shipment->transport_mode->value === 'SEA' ? [] : ['DEPARTED_PORT', 'ARRIVED_PORT'], $shipment->transport_mode->value === 'AIR' ? [] : ['AT_AIRPORT'])) as $t)<option value="{{ $t }}" @selected(old('event_type') === $t)>{{ App\Support\Label::of($t) }}</option>@endforeach
                         </select>
                     </label>
                     <label class="block text-sm font-medium">{{ __('Occurred at') }}

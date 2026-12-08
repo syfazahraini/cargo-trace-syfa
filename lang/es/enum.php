@@ -45,4 +45,5 @@ return [
     'REQUEST' => 'Solicitud',
     'PROCESSING' => 'En proceso',
     'AWAITING_DEPARTURE' => 'Aún no ha salido', 'DEPARTED' => 'Ha salido', 'ARRIVED_TRANSIT' => 'Llegó al punto de tránsito', 'ARRIVED_DESTINATION' => 'Llegó al destino',
+    'AT_AIRPORT' => 'En el aeropuerto', 'AT_SORTING_CENTER' => 'En el centro de clasificación', 'EN_ROUTE' => 'En camino',
 ];

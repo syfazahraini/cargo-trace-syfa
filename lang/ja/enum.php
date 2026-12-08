@@ -45,4 +45,5 @@ return [
     'REQUEST' => 'リクエスト',
     'PROCESSING' => '処理中',
     'AWAITING_DEPARTURE' => '未出発', 'DEPARTED' => '出発済み', 'ARRIVED_TRANSIT' => '中継地点に到着', 'ARRIVED_DESTINATION' => '目的地に到着',
+    'AT_AIRPORT' => '空港にあります', 'AT_SORTING_CENTER' => '仕分けセンターにあります', 'EN_ROUTE' => '輸送中',
 ];

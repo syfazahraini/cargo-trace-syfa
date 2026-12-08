@@ -45,4 +45,5 @@ return [
     'REQUEST' => '申请',
     'PROCESSING' => '处理中',
     'AWAITING_DEPARTURE' => '尚未出发', 'DEPARTED' => '已出发', 'ARRIVED_TRANSIT' => '已到达中转点', 'ARRIVED_DESTINATION' => '已到达目的地',
+    'AT_AIRPORT' => '在机场', 'AT_SORTING_CENTER' => '在分拣中心', 'EN_ROUTE' => '运输途中',
 ];

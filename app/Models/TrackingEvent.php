@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TrackingEvent extends Model
 {
     /** Allowed event types: every shipment status plus operational milestones. */
-    public const MILESTONES = ['LOCATION_UPDATE', 'DEPARTED_PORT', 'ARRIVED_PORT', 'CUSTOMS_CLEARED', 'AWAITING_DEPARTURE', 'DEPARTED', 'ARRIVED_TRANSIT', 'ARRIVED_DESTINATION'];
+    public const MILESTONES = ['LOCATION_UPDATE', 'DEPARTED_PORT', 'ARRIVED_PORT', 'CUSTOMS_CLEARED', 'AWAITING_DEPARTURE', 'DEPARTED', 'ARRIVED_TRANSIT', 'ARRIVED_DESTINATION', 'AT_AIRPORT', 'AT_SORTING_CENTER', 'EN_ROUTE'];
 
     protected $fillable = [
         'shipment_id', 'event_type', 'status', 'occurred_at', 'location_id', 'location_name',

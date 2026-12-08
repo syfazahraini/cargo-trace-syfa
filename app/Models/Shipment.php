@@ -82,6 +82,12 @@ class Shipment extends Model
         return $this->hasMany(ShipmentItem::class);
     }
 
+    /** Newest tracking event, shown as the latest progress in the shipment list. */
+    public function latestEvent(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(TrackingEvent::class)->latestOfMany(['occurred_at', 'id']);
+    }
+
     public function trackingEvents(): HasMany
     {
         return $this->hasMany(TrackingEvent::class)->orderBy('occurred_at')->orderBy('id');
