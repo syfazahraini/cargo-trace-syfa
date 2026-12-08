@@ -20,6 +20,7 @@ class StoreExceptionRequest extends FormRequest
             'type' => ['required', Rule::enum(ExceptionType::class)],
             'severity' => ['required', Rule::enum(Severity::class)],
             'description' => ['nullable', 'string', 'max:1000'],
+            'estimated_arrival_at' => ['nullable', 'date', 'after:now'],
         ];
     }
 }

@@ -20,7 +20,7 @@ php artisan test
 
 ## 2. Manual API checks (Postman)
 
-1. Import `postman/CargoTrace.postman_collection.json`, run `php artisan migrate:fresh --seed`, `php artisan serve`.
+1. Import `postman/CargoTrace.postman_collection.json`, run `php artisan migrate:fresh`, `php artisan db:seed --class=DemoSeeder`, `php artisan serve`.
 2. Run folder **1. Auth** → "Login (admin)" (token is saved automatically).
 3. Run the folders in order (2 → 8). Each request has a status assertion in its *Tests* tab.
 4. Switch the token with "Login (customer)" and re-run **Shipments → List**: only that customer's shipments appear; creating one must return 403.
@@ -29,7 +29,7 @@ php artisan test
 
 | # | Step | Expected |
 |---|---|---|
-| 1 | Open `/` while logged out | Redirect to the login page |
+| 1 | Open `/` while logged out | Public landing page with Log in / Register menus; `/dashboard` redirects to the login page |
 | 2 | Log in with a wrong password | Error, still logged out |
 | 3 | Log in as admin | Dashboard with KPI cards, world map, charts |
 | 4 | Click map markers, change the Sea/Air/Land filter | Popups; routes filtered by mode |
@@ -43,7 +43,7 @@ php artisan test
 | 12 | Report an exception, then INVESTIGATING → RESOLVED | Timeline shows the red exception event; resolved time stored |
 | 13 | Weather button on a shipment | Weather or a friendly error (try with Wi-Fi off) |
 | 14 | Locations → type a name + country → "Find coordinates" | Results list fills latitude/longitude |
-| 15 | Admin → Delay Settings: LOW 2 h / MEDIUM 4 h / threshold 3 h, then edit a shipment | Severity changes according to the new bands |
+| 15 | Admin → Delay rule | Shows the LOW / MEDIUM / alert values read-only (they come from `.env`; change them there and run `php artisan config:clear`) |
 | 16 | Audit Log | Entries for the actions above (who, what, old → new) |
 | 17 | Log in as customer1 | Only their shipments; `/carriers`, `/admin/users` return 403; another customer's shipment URL returns 403 |
 | 18 | Notifications | Unread badge; "Mark all as read" works |
@@ -53,4 +53,4 @@ php artisan test
 
 1. Show the dashboard and map. 2. Create a shipment as operator. 3. Add tracking events. 4. Push the ETA later → delay + notification.
 5. Report and resolve an exception. 6. Show the same shipment as the customer. 7. Call the API in Postman.
-8. Be ready to change a rule live: edit the thresholds in **Delay Settings** or `EtaService::severityFor()`, then run `php artisan test --filter=EtaServiceTest`.
+8. Be ready to change a rule live: change `DELAY_LOW_MAX_HOURS` / `DELAY_MEDIUM_MAX_HOURS` / `DELAY_THRESHOLD_HOURS` in `.env` (then `php artisan config:clear`) or edit `EtaService::severityFor()`, then run `php artisan test --filter=EtaServiceTest`.

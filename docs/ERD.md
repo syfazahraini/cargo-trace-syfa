@@ -108,6 +108,8 @@ erDiagram
     notifications { bigint id PK
         bigint user_id FK
         bigint shipment_id FK
+        bigint shipment_request_id FK
+        string link
         string type
         string title
         text message

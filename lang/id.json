@@ -139,7 +139,7 @@
     "Emerald theme map": "Peta tema zamrud",
     "Enter a name (and country) first.": "Isi nama (dan negara) terlebih dahulu.",
     "Entity": "Entitas",
-    "Estimated ETA": "Perkiraan ETA",
+    "Estimated ETA": "Perkiraan tiba (terbaru)",
     "Event type": "Jenis event",
     "Exception on :number: :type": "Kendala pada :number: :type",
     "Exception rate": "Tingkat kendala",
@@ -149,10 +149,10 @@
     "Exception updated.": "Kendala berhasil diperbarui.",
     "Exceptions": "Kendala",
     "Exceptions reported on your shipments.": "Kendala yang dilaporkan pada pengiriman Anda.",
-    "Exp. arrival": "Jadwal tiba",
+    "Exp. arrival": "Target awal tiba",
     "Exp. departure": "Jadwal berangkat",
-    "Expected arrival": "Jadwal tiba",
-    "Expected arrival ↕": "Jadwal tiba ↕",
+    "Expected arrival": "Perkiraan tiba",
+    "Expected arrival ↕": "Perkiraan tiba ↕",
     "Expected departure": "Jadwal berangkat",
     "Export CSV": "Ekspor CSV",
     "External API (Open-Meteo). Informational only.": "API eksternal (Open-Meteo). Hanya informasi.",
@@ -465,5 +465,6 @@
     "sea, air and land.": "laut, udara, dan darat.",
     "to": "sampai",
     "you": "Anda",
-    "← All shipments": "← Semua pengiriman"
+    "← All shipments": "← Semua pengiriman",
+    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "Sudah melewati perkiraan tiba dan belum sampai. Menunggu pembaruan dari operator."
 }

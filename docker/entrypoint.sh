@@ -16,8 +16,8 @@ until php artisan migrate --force --no-interaction; do
 done
 
 # Demo data only when SEED_ON_START=true (default: start clean; create an admin with cargotrace:make-admin)
-if [ "${SEED_ON_START:-false}" = "true" ] && [ "$(php artisan tinker --execute='echo App\Models\User::count();' 2>/dev/null | tail -n1)" = "0" ]; then
-    php artisan db:seed --force --no-interaction
+if [ "${SEED_ON_START:-false}" = "true" ] && [ "$(php artisan cargotrace:user-count 2>/dev/null | tail -n1)" = "0" ]; then
+    php artisan db:seed --class=DemoSeeder --force --no-interaction
 fi
 
 # Laravel scheduler (runs the hourly shipments:refresh-delays command)

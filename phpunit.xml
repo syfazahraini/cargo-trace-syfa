@@ -27,6 +27,9 @@
         <env name="MAIL_MAILER" value="array" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync" force="true"/>
         <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="SEED_DEMO" value="false" force="true"/>
+        <env name="SHOW_DEMO_ACCOUNTS" value="false" force="true"/>
+        <env name="DEMO_PASSWORD" value="password" force="true"/>
         <env name="DELAY_LOW_MAX_HOURS" value="6" force="true"/>
         <env name="DELAY_MEDIUM_MAX_HOURS" value="24" force="true"/>
         <env name="DELAY_THRESHOLD_HOURS" value="12" force="true"/>

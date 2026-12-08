@@ -10,3 +10,7 @@
 /database/*.sqlite
 auth.json
 .idea
+.vscode
+.DS_Store
+Thumbs.db
+/storage/logs/*.log

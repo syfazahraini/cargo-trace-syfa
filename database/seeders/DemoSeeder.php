@@ -254,14 +254,14 @@ class DemoSeeder extends Seeder
         Setting::put('delay_threshold_hours', config('cargotrace.delay.threshold_hours'));
         $audit->log($admin, 'settings.updated', 'Setting', null, [], ['delay_threshold_hours' => config('cargotrace.delay.threshold_hours')]);
 
-        $this->command?->info('Demo data created. Login: admin@cargotrace.test / password');
+        $this->command?->info('Demo data created. Login: admin@cargotrace.test / '.config('cargotrace.demo_password', 'password'));
     }
 
     private function user(string $name, string $email, UserRole $role, string $company): User
     {
         $user = User::firstOrNew(['email' => $email]);
         $user->fill(['name' => $name, 'company' => $company, 'is_active' => true]);
-        $user->password = 'password';
+        $user->password = (string) config('cargotrace.demo_password', 'password');
         $user->role = $role;
         $user->save();
 

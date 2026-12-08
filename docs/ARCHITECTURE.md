@@ -36,7 +36,7 @@ flowchart LR
 | `ShipmentService` | create/update/delete, lifecycle transitions, search & sorting whitelist, delay refresh |
 | `TrackingService` | append tracking events, chronological and status validation, ETA updates |
 | `EtaService` | deterministic delay and severity evaluation |
-| `DelaySettings` | thresholds from `.env` with admin overrides |
+| `DelaySettings` | delay thresholds (LOW / MEDIUM / alert) read from `config/cargotrace.php` (values from `.env`); read-only in the app |
 | `ExceptionService` | report / update exceptions (workflow, timeline entry, notifications) |
 | `DashboardService` | KPIs, charts and map data scoped to the user |
 | `NotificationService`, `AuditService` | in-app notifications and audit trail |
@@ -47,11 +47,11 @@ flowchart LR
 | Action | Admin | Operator | Customer |
 |---|---|---|---|
 | View shipments | all | all | own only |
-| Create shipment | yes | yes | no |
+| Create shipment | no (monitors; can correct or delete) | yes | no |
 | Update shipment / add tracking / exceptions | all | assigned or created by them | no |
 | Delete shipment | yes | no | no |
 | Carriers / locations: read | yes | yes | no |
-| Carriers / locations: write, users, settings, audit log | yes | no | no |
+| Carriers / locations: write, users, delay rule (read-only view), audit log | yes | no | no |
 | Dashboard | all data | all data | own data |
 
 ## Business rules at a glance

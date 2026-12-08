@@ -108,6 +108,9 @@
                     <label class="text-sm font-medium">{{ __('Description') }}
                         <input name="description" class="{{ $input }}">
                     </label>
+                    <label class="text-sm font-medium sm:col-span-3">{{ __('New estimated arrival (optional)') }}
+                        <input type="datetime-local" name="estimated_arrival_at" class="{{ $input }}">
+                    </label>
                     <div class="sm:col-span-3"><button class="min-h-[44px] rounded-xl bg-[#E4572E] px-5 text-sm font-semibold text-white">{{ __('Report exception') }}</button></div>
                 </form>
             @endcan
@@ -142,6 +145,9 @@
         <div class="rounded-2xl p-5 {{ $delay['is_delayed'] ? 'bg-[#FBE9E4]' : 'bg-[#E8F3E4]' }}">
             <h2 class="mb-1 font-display text-lg font-bold">{{ __('ETA & delay') }}</h2>
             <p class="text-sm">{{ $delay['reason'] }}</p>
+            @if (! $shipment->status->isTerminal() && ($shipment->estimated_arrival_at ?? $shipment->expected_arrival_at)->isPast())
+                <p class="mt-2 text-sm font-semibold text-red-800">{{ __('Past the estimated arrival and not delivered yet. Waiting for an operator update.') }}</p>
+            @endif
             @if ($delay['threshold_breached'])<p class="mt-2 text-sm font-semibold text-red-800">{{ __('Group alert threshold reached.') }}</p>@endif
         </div>
 

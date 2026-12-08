@@ -1,5 +1,7 @@
 <?php
 
+$demoPassword = env('DEMO_PASSWORD', 'password');
+
 return [
     // Languages the UI can be switched to (see lang/ and the language switcher).
     // 10 languages (native names). Arabic is right-to-left.
@@ -10,16 +12,21 @@ return [
     'locales' => ['en', 'id', 'zh', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ar'],
     'rtl_locales' => ['ar'],
 
-    // Demo accounts shown on the login page. Off by default: the app starts without any demo data.
-    // Only turn it on after `php artisan db:seed --class=DemoSeeder` (SHOW_DEMO_ACCOUNTS=true).
+    // Demo data. Off by default: the app starts clean (no demo users or shipments).
+    // SEED_DEMO=true makes a plain `php artisan db:seed` also load the DemoSeeder (synthetic demo data).
+    'seed_demo' => (bool) env('SEED_DEMO', false),
+
+    // Demo accounts shown on the login page. Off by default.
+    // Only turn it on after the DemoSeeder ran (SHOW_DEMO_ACCOUNTS=true). Password: DEMO_PASSWORD (default "password").
+    'demo_password' => $demoPassword,
     'show_demo_accounts' => (bool) env('SHOW_DEMO_ACCOUNTS', false),
     'demo_accounts' => [
-        'admin' => ['email' => 'admin@cargotrace.test', 'password' => 'password'],
-        'operator' => ['email' => 'operator1@cargotrace.test', 'password' => 'password'],
-        'customer' => ['email' => 'customer1@cargotrace.test', 'password' => 'password'],
+        'admin' => ['email' => 'admin@cargotrace.test', 'password' => $demoPassword],
+        'operator' => ['email' => 'operator1@cargotrace.test', 'password' => $demoPassword],
+        'customer' => ['email' => 'customer1@cargotrace.test', 'password' => $demoPassword],
     ],
 
-    // Default delay rules. Admins can override them in the settings table (Admin > Settings).
+    // Default delay rules (group scenario). They come from .env and are read-only inside the application.
     'delay' => [
         'low_max_hours' => (float) env('DELAY_LOW_MAX_HOURS', 6),
         'medium_max_hours' => (float) env('DELAY_MEDIUM_MAX_HOURS', 24),

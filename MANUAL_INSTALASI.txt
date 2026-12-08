@@ -1,0 +1,30 @@
+MANUAL INSTALASI CARGOTRACE (Laravel)
+
+A. Kebutuhan: PHP 8.2+ (XAMPP/Laragon), Composer, MySQL, Git.
+
+B. Instalasi lokal
+1. git clone https://github.com/syfazahraini/cargo-trace-syfa.git
+2. cd cargo-trace-syfa
+3. composer install
+4. copy .env.example .env
+5. php artisan key:generate
+6. Nyalakan MySQL, buat database: cargotrace
+7. Isi DB_DATABASE, DB_USERNAME, DB_PASSWORD di file .env
+8. php artisan migrate
+9. Data demo (opsional, khusus database lokal/baru): php artisan db:seed --class=DemoSeeder
+10. Admin sendiri: php artisan cargotrace:make-admin email@anda.com
+11. php artisan serve  lalu buka http://localhost:8000
+12. Tes otomatis: php artisan test
+
+PERINGATAN: "php artisan migrate:fresh" menghapus SEMUA data dan akun.
+
+C. Deploy ke shared hosting
+1. Di komputer: composer install (folder vendor ikut diunggah).
+2. Buat database MySQL di panel hosting.
+3. Export database lokal / jalankan SQL struktur lewat phpMyAdmin (impor).
+4. Unggah file lewat File Manager atau FTP, document root mengarah ke folder public.
+5. Buat .env di hosting: APP_ENV=production, APP_DEBUG=false, APP_URL, APP_KEY, data DB hosting.
+6. Detail tambahan: docs/DEPLOYMENT.md
+
+Catatan: projek ini tidak memakai npm (CSS/JS dimuat dari CDN).
+Reset password admin: php artisan cargotrace:make-admin email@anda.com --password=SandiBaru123

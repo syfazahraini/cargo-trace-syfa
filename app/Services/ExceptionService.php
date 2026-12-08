@@ -34,6 +34,17 @@ class ExceptionService
             $exception->reported_by = $actor->id;
             $exception->save();
 
+            // A reported problem may move the estimated arrival; the original target stays for the delay rule.
+            if (! empty($data['estimated_arrival_at']) && ! $shipment->status->isTerminal()) {
+                $old = $shipment->estimated_arrival_at?->toDateTimeString();
+                $shipment->estimated_arrival_at = \Illuminate\Support\Carbon::parse($data['estimated_arrival_at'])->setTimezone(config('app.timezone'));
+                $shipment->save();
+                $this->shipments->refreshDelay($shipment, $actor);
+                $this->audit->log($actor, 'shipment.eta_changed', $shipment, null, ['estimated_arrival_at' => $old], [
+                    'estimated_arrival_at' => $shipment->estimated_arrival_at->toDateTimeString(),
+                ]);
+            }
+
             // The exception also appears on the shipment timeline (flagged so the UI can highlight it).
             $this->shipments->recordEvent(
                 $shipment, $exception->type->value, now(),

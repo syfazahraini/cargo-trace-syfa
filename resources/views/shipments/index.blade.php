@@ -96,7 +96,7 @@
                 <td><x-badge :value="$s->transport_mode->value" /></td>
                 <td>{{ $s->carrier?->name }}</td>
                 <td><x-badge :value="$s->status->value" /></td>
-                <td>{{ $s->expected_arrival_at->translatedFormat('d M Y H:i') }}</td>
+                <td>{{ ($s->estimated_arrival_at ?? $s->expected_arrival_at)->translatedFormat('d M Y H:i') }}</td>
                 <td>@if ($s->is_delayed && $s->delay_severity)<x-badge :value="$s->delay_severity->value" /> {{ $s->delay_hours }} h @else <span class="text-muted">-</span> @endif</td>
             </tr>
         @empty

@@ -52,7 +52,15 @@ Artisan::command('cargotrace:make-admin {email} {--name=} {--password=}', functi
     $user = User::where('email', $email)->first();
 
     if ($user) {
-        $user->forceFill(['role' => UserRole::ADMIN, 'is_active' => true])->save();
+        // --password also resets the password of an existing account
+        $new = (string) $this->option('password');
+        if ($new !== '' && strlen($new) < 8) {
+            $this->error('The password must have at least 8 characters.');
+
+            return 1;
+        }
+
+        $user->forceFill(['role' => UserRole::ADMIN, 'is_active' => true] + ($new !== '' ? ['password' => $new] : []))->save();
         $this->info("{$email} is now an active administrator.");
 
         return 0;
@@ -77,3 +85,8 @@ Artisan::command('cargotrace:make-admin {email} {--name=} {--password=}', functi
 })->purpose('Create an administrator account (or promote an existing account)');
 
 Schedule::command('shipments:refresh-delays')->hourly()->withoutOverlapping();
+
+// Used by docker/entrypoint.sh to seed demo data only into an empty database.
+Artisan::command('cargotrace:user-count', function () {
+    $this->line((string) User::count());
+});
