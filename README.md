@@ -1,189 +1,318 @@
-# CargoTrace — Global Shipment Visibility & Tracking Platform
-https://cargotracesyfazahraini.ct.ws
+<div align="center">
 
-[![tests](https://github.com/syfazahraini/cargo-trace-syfa/actions/workflows/tests.yml/badge.svg)](https://github.com/syfazahraini/cargo-trace-syfa/actions/workflows/tests.yml)
+# CargoTrace
 
-CargoTrace is a Laravel web application that tracks cargo across **sea, air and land**: shipment lifecycle, tracking
-timeline, ETA and delay rules, exception management, a world map (Leaflet + OpenStreetMap), role-based access,
-in-app notifications, an audit log, a REST API (Laravel Sanctum) and two external APIs.
-It is the final project (UAS) of the course *Web Programming 2*.
+**Global shipment visibility and tracking platform for sea, air and land cargo.**
 
-* **Live demo:** https://cargotracesyfazahraini.ct.ws
-* **Repository:** https://github.com/syfazahraini/cargo-trace-syfa
-* **Author:** Syfa Zahraini
-* **Stack:** PHP 8.2+ · Laravel 12 · Blade · Tailwind CSS (CDN) · Vanilla JS + Fetch · MySQL 8 · Eloquent · Sanctum · Leaflet · Chart.js · PHPUnit
+[![Tests](https://github.com/syfazahraini/cargo-trace-syfa/actions/workflows/tests.yml/badge.svg)](https://github.com/syfazahraini/cargo-trace-syfa/actions/workflows/tests.yml)
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## 1. Problem and solution
+[Live demo](https://cargotracesyfazahraini.ct.ws) ·
+[Installation guide (Bahasa Indonesia)](MANUAL_INSTALASI.md) ·
+[REST API](docs/API.md) ·
+[Documentation](#documentation)
 
-Shipment information is scattered, customers do not know the latest status of their cargo, delays and exceptions are not
-visible in one place, and operators need a dashboard to decide what to follow up first.
+![CargoTrace landing page](docs/screenshots/01-landing.png)
 
-CargoTrace gives logistics companies and their customers one place to manage shipments, carriers and locations, record
-tracking events, see the journey on a map, detect delays with deterministic rules and handle exceptions.
+</div>
 
-## 2. Screenshots
+---
 
-| | |
+## Table of contents
+
+1. [Overview](#overview)
+2. [Screenshots](#screenshots)
+3. [Features](#features)
+4. [Roles and permissions](#roles-and-permissions)
+5. [Tech stack](#tech-stack)
+6. [Quick start](#quick-start)
+7. [Demo accounts](#demo-accounts)
+8. [Configuration](#configuration)
+9. [REST API](#rest-api)
+10. [Testing](#testing)
+11. [Architecture](#architecture)
+12. [Deployment](#deployment)
+13. [Security](#security)
+14. [Known limitations and future work](#known-limitations-and-future-work)
+15. [AI assistance and attribution](#ai-assistance-and-attribution)
+16. [Author and license](#author-and-license)
+
+## Overview
+
+Shipment information is usually scattered: customers do not know where their cargo is, delays and exceptions are not
+visible in one place, and operators lack a dashboard that tells them what to follow up first.
+
+CargoTrace gives logistics companies and their customers a single place to manage shipments, carriers and locations,
+record tracking events, follow the journey on a map, detect delays with deterministic rules and handle exceptions
+such as customs holds or port congestion.
+
+CargoTrace is the final project (UAS) of the course *Web Programming 2*.
+
+## Screenshots
+
+> The interface is shown in Indonesian. It can be switched to 10 languages at any time.
+
+### Public pages and login
+
+| Landing page | Roles on the landing page | Login (role selector) |
+|---|---|---|
+| ![Landing](docs/screenshots/01-landing.png) | ![Roles](docs/screenshots/02-landing-roles.png) | ![Login](docs/screenshots/03-login-admin.png) |
+
+### Dashboard per role
+
+The dashboard is always computed from the database and scoped to the signed-in user.
+
+**Administrator**: all shipments, plus user, carrier, location, delay-rule and audit-log menus.
+
+![Administrator dashboard](docs/screenshots/04-dashboard-admin.png)
+
+**Operator**: all shipments, with the **+ New shipment** button (only operators create shipments).
+
+![Operator dashboard](docs/screenshots/05-dashboard-operator.png)
+
+**Customer**: only the customer's own shipments (note the subtitle "Pengiriman Anda" = "Your shipments"), read-only.
+
+![Customer dashboard](docs/screenshots/06-dashboard-customer.png)
+
+### Operations and administration
+
+| Shipment list (operator) | Carriers (administrator) |
 |---|---|
-| ![Landing page](docs/screenshots/01-landing.png) **Landing page** | ![Dashboard](docs/screenshots/02-dashboard.png) **Dashboard** |
-| ![Shipment list](docs/screenshots/03-shipments.png) **Shipment list: search, filters, pagination** | ![Shipment detail](docs/screenshots/04-shipment-detail.png) **Shipment detail: map and timeline** |
-| ![Exceptions](docs/screenshots/05-exceptions.png) **Exceptions** | ![API in Postman](docs/screenshots/06-api-postman.png) **REST API in Postman** |
+| ![Shipments](docs/screenshots/07-shipments-operator.png) | ![Carriers](docs/screenshots/08-carriers-admin.png) |
 
-Test evidence (179 tests, 5117 assertions): ![Test results](docs/screenshots/07-test-results.png)
+| Locations with map picker (administrator) | Notifications |
+|---|---|
+| ![Locations](docs/screenshots/09-locations-admin.png) | ![Notifications](docs/screenshots/10-notifications-admin.png) |
 
-## 3. Features
+**Audit log (administrator)**: who did what, to which record, with old and new values.
+
+![Audit log](docs/screenshots/11-audit-log-admin.png)
+
+**Automated tests**: 179 tests, 5117 assertions, all passing.
+
+![Test results](docs/screenshots/12-test-results.png)
+
+## Features
 
 | Area | What is implemented |
 |---|---|
-| Roles | **Administrator**, **Logistics Operator**, **Customer**, all authorized on the server (middleware + policies + form requests). The **operator** creates and updates shipments, adds tracking events and manages exceptions; the **administrator** monitors everything (dashboard, all shipments, audit log), manages users, carriers and locations, and can correct or delete a shipment (admins do not create shipments); the **customer** only sees their own shipments |
-| Shipment lifecycle | `CREATED → BOOKED → PICKED_UP → IN_TRANSIT → DELIVERED` (+ `CANCELLED` before pickup). Transitions are validated in `ShipmentService`; invalid ones return **422** |
-| Shipment data | Number (auto `CT-YYYY-NNNNN`), customer, carrier, origin, destination, transport mode (sea/air/land), cargo type, weight, volume, items, expected departure/arrival, ETA, status |
-| Tracking | Append-only events (status, time, location, latitude/longitude, description, creator). Chronological timeline, exception events highlighted, current location from the newest event with coordinates |
-| ETA / delay | Deterministic rules in `EtaService`: ETA later than expected arrival ⇒ delayed. `LOW ≤ 6 h`, `MEDIUM ≤ 24 h`, `HIGH > 24 h`, alert threshold (default 12 h). Values come from `.env` / `config/cargotrace.php` (group scenario) and are shown read-only in **Admin → Delay rule**, together with the reason and the values used |
-| Exceptions | `CUSTOMS_HOLD, WEATHER_DELAY, PORT_CONGESTION, DAMAGED, MISROUTED, DOCUMENTATION_ISSUE`; severity; status `OPEN → INVESTIGATING → RESOLVED`; detected/resolved timestamps; resolution-time KPI. Staff see all exceptions, customers see those of their own shipments |
-| Map | Leaflet + OpenStreetMap (attribution shown): origin, destination, tracking points, popups with status/time/location, world view of all active shipments, mode filter, several map styles, curved route arcs |
-| External APIs | **Nominatim** geocoding / reverse geocoding and **Open-Meteo** weather at the last known position, via the Laravel HTTP client. Timeouts, error responses and empty results are handled (HTTP 503 + friendly message) |
-| Dashboard | Total, in transit, delivered, delayed, open exceptions, by status, by carrier, by mode, delay rate, exception rate, on-time rate, average delay, average resolution time. All numbers come from the database, scoped by role |
-| Search & filter | Number/customer search, status, carrier, origin, destination, mode, date range, delay state, whitelisted sorting, server-side pagination |
-| Notifications | In-app notifications for status changes, delays (alerts over the threshold) and exceptions; unread badge; All/Unread/Read tabs. Optional e-mail copy (`NOTIFY_BY_EMAIL=true`) |
-| Shipment requests | A customer sends a request and picks an operator; the operator replies (in process / accept and create shipment / reject with reason) and the customer is notified |
-| Audit log | Who / action / entity / old → new values / IP / time (admin only) |
-| Account | Profile page for every role: edit name, e-mail and company, change password, create/revoke personal API tokens |
-| Export | CSV export of the filtered shipment list, scoped by role, spreadsheet-formula-injection safe |
-| Scheduler | `php artisan shipments:refresh-delays` (hourly) re-evaluates active shipments |
-| Location picker | Click on the map or search a place to create a location; name, city, country and type are filled in through Nominatim |
-| Languages | 10 languages (English, Indonesian, Chinese, Japanese, Korean, Spanish, French, German, Portuguese, Arabic with right-to-left). The REST API always answers in English |
+| **Shipment lifecycle** | `CREATED → BOOKED → PICKED_UP → IN_TRANSIT → DELIVERED`, plus `CANCELLED` before pickup. Transitions are validated in `ShipmentService`; invalid ones return **422**. |
+| **Shipment data** | Auto number `CT-YYYY-NNNNN`, customer, carrier, origin, destination, transport mode, cargo type, weight, volume, items, expected departure/arrival, ETA, status. |
+| **Tracking** | Append-only events (status, time, location, coordinates, description, creator). Chronological timeline; the current position is the newest event with coordinates. |
+| **ETA and delay** | Deterministic rules in `EtaService`: ETA later than the expected arrival means *delayed*. Severity `LOW ≤ 6 h`, `MEDIUM ≤ 24 h`, `HIGH > 24 h`; alert threshold 12 h. The reason and the values used are shown to the user. |
+| **Exceptions** | `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`, with severity and a `OPEN → INVESTIGATING → RESOLVED` workflow and a resolution-time KPI. |
+| **Live map** | Leaflet + OpenStreetMap: origin, destination, tracking points, curved route arcs, a world view of all active shipments, a transport-mode filter and several map styles. |
+| **Dashboard** | Total, in transit, delivered, delayed and open exceptions; by status, carrier and mode; on-time, delay and exception rates; average delay and resolution time. |
+| **Search and filter** | Number/customer search, status, carrier, origin, destination, mode, date range, delay state, whitelisted sorting and server-side pagination. |
+| **Notifications** | In-app notifications for status changes, delay alerts and exceptions, with an unread badge and All / Unread / Read tabs. Optional e-mail copy (`NOTIFY_BY_EMAIL=true`). |
+| **Shipment requests** | A customer sends a request and picks an operator; the operator marks it in process, accepts it (which creates the shipment) or rejects it with a reason. |
+| **Audit log** | Who, action, entity, old → new values, IP address and time (administrator only). |
+| **External APIs** | **Nominatim** geocoding / reverse geocoding and **Open-Meteo** weather at the last known position, with timeouts and friendly error handling (HTTP 503). |
+| **Location picker** | Click the map or search a place; name, city, country and type are filled in through Nominatim. |
+| **Export** | CSV export of the filtered shipment list, scoped by role and safe against spreadsheet formula injection. |
+| **Scheduler** | `php artisan shipments:refresh-delays` runs hourly and re-evaluates every active shipment. |
+| **Account** | Profile page for every role: name, e-mail, company, password and personal API tokens. |
+| **Languages** | English, Indonesian, Chinese, Japanese, Korean, Spanish, French, German, Portuguese and Arabic (right-to-left). The REST API always answers in English. |
 
-## 4. Demo accounts
+## Roles and permissions
 
-The application starts clean (no demo data). Load synthetic demo data with:
+| Action | Administrator | Operator | Customer |
+|---|:---:|:---:|:---:|
+| View shipments | all | all | own only |
+| Create shipment | – | ✔ | – (sends a request) |
+| Update shipment, add tracking, manage exceptions | all | assigned or created by them | – |
+| Delete shipment | ✔ | – | – |
+| Carriers and locations | read and write | read | – |
+| Users, delay rule (read-only view), audit log | ✔ | – | – |
+| Dashboard | all data | all data | own data |
+
+Accounts: customers register and are active immediately; operators register with their region and **wait for
+administrator approval**; administrators are created with `php artisan cargotrace:make-admin`.
+All rules are enforced on the server (middleware, policies and form requests), not only in the UI.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8.2+, Laravel 12, Eloquent ORM, Laravel Sanctum |
+| Frontend | Blade, Tailwind CSS (CDN), vanilla JavaScript with Fetch, Leaflet, Chart.js |
+| Database | MySQL 8 (SQLite in memory for the tests) |
+| External APIs | OpenStreetMap Nominatim, Open-Meteo (no API key needed) |
+| Quality | PHPUnit 11, GitHub Actions |
+| Delivery | Docker / Docker Compose |
+
+No Node.js or npm build step is required.
+
+## Quick start
+
+> A detailed step-by-step guide in Bahasa Indonesia (XAMPP, Laragon, Docker and shared hosting) is in
+> **[MANUAL_INSTALASI.md](MANUAL_INSTALASI.md)**.
+
+**Requirements:** PHP 8.2+ (`pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`),
+Composer 2, MySQL 8+ and Git. The browser needs internet access for the CDN assets and map tiles.
+
+```bash
+# 1. Get the code and install dependencies
+git clone https://github.com/syfazahraini/cargo-trace-syfa.git
+cd cargo-trace-syfa
+composer install
+
+# 2. Configure the environment
+cp .env.example .env            # Windows: copy .env.example .env
+php artisan key:generate
+
+# 3. Create an empty MySQL database named "cargotrace" and check DB_* in .env
+
+# 4. Create the tables
+php artisan migrate
+
+# 5. Create your administrator (or load the demo data, see below)
+php artisan cargotrace:make-admin you@example.com
+
+# 6. Run
+php artisan serve
+```
+
+Open <http://localhost:8000>. Set a real contact e-mail in `GEOCODING_USER_AGENT` (required by the Nominatim usage policy).
+
+**Docker alternative:** `docker compose up --build`, then open <http://localhost:8080> and run
+`docker compose exec app php artisan cargotrace:make-admin you@example.com`.
+
+## Demo accounts
+
+The application starts **clean**, without demo data. To load synthetic demo data (3 roles, carriers, locations and
+about 36 shipments):
 
 ```bash
 php artisan db:seed --class=DemoSeeder
 ```
 
-| Role | Email | Password |
+| Role | E-mail | Password |
 |---|---|---|
 | Administrator | `admin@cargotrace.test` | `password` |
 | Operator | `operator1@cargotrace.test` (also `operator2@…`) | `password` |
 | Customer | `customer1@cargotrace.test` (also `customer2@…` to `customer4@…`) | `password` |
 
-The password can be changed with `DEMO_PASSWORD` in `.env`. To show these accounts on the login page set `SHOW_DEMO_ACCOUNTS=true`.
-The seeded data is synthetic. Do not run the demo seeder on a real production system.
+The password can be changed with `DEMO_PASSWORD` in `.env`; `SHOW_DEMO_ACCOUNTS=true` lists these accounts on the
+login page. Never run the demo seeder on a real production system.
 
-## 5. Installation (local)
+## Configuration
 
-Requirements: PHP 8.2+ (extensions `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`; `pdo_sqlite` for the tests), Composer 2, MySQL 8+ (XAMPP, Laragon or Docker). No Node.js or npm build step is needed. The browser needs internet access (Tailwind, Leaflet, Chart.js and map tiles are loaded from CDNs).
+All settings live in `.env` (see [`.env.example`](.env.example)). The most important ones:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `APP_ENV`, `APP_DEBUG` | `local`, `true` | Use `production` and `false` when deployed |
+| `APP_URL` | `http://localhost:8000` | Public URL of the application |
+| `DB_*` | MySQL on `127.0.0.1` | Database connection |
+| `GEOCODING_USER_AGENT` | placeholder | **Replace with a real contact e-mail** (Nominatim policy) |
+| `DELAY_LOW_MAX_HOURS` | `6` | Upper bound of the LOW severity band |
+| `DELAY_MEDIUM_MAX_HOURS` | `24` | Upper bound of the MEDIUM severity band (above is HIGH) |
+| `DELAY_THRESHOLD_HOURS` | `12` | Delay (hours) that raises an alert notification |
+| `DELAY_AUTO_OVERDUE` | `false` | Treat overdue, undelivered shipments as delayed |
+| `NOTIFY_BY_EMAIL` | `false` | Also send every notification by e-mail |
+| `SEED_DEMO`, `DEMO_PASSWORD`, `SHOW_DEMO_ACCOUNTS` | `false`, `password`, `false` | Demo data options |
+
+The delay rules are read-only inside the app (**Administrator → Aturan keterlambatan**). After editing them run
+`php artisan config:clear`.
+
+## REST API
+
+Base URL `/api`. Authenticate with `POST /api/login`, then send `Authorization: Bearer <token>` and
+`Accept: application/json`. Success codes are 200/201/204; errors are 401, 403, 404 and 422 in a consistent JSON
+format without stack traces. Full list in [`docs/API.md`](docs/API.md). To try it, import
+[`postman/CargoTrace.postman_collection.json`](postman/CargoTrace.postman_collection.json) into Postman and run
+**Auth → Login (admin)** first; it stores the token automatically.
+
+## Testing
+
+Tests use an in-memory SQLite database (MySQL is not touched) and fake the external APIs with `Http::fake()`, so no
+internet connection is needed.
 
 ```bash
-# 1) PHP dependencies
-composer install
-
-# 2) environment
-cp .env.example .env          # Windows: copy .env.example .env
-php artisan key:generate
-
-# 3) create an empty MySQL database called "cargotrace" and adjust DB_* in .env if needed
-
-# 4) tables
-php artisan migrate
-
-# 5) data: create your own administrator ...
-php artisan cargotrace:make-admin you@example.com
-#    ... or load the synthetic demo data (see section 4)
-php artisan db:seed --class=DemoSeeder
-
-# 6) run
-php artisan serve
-```
-
-Open <http://localhost:8000>. Customers register on the site and are active immediately; operators register with their region and wait until an administrator approves them (**Users** page). Set a real contact e-mail in `GEOCODING_USER_AGENT` (required by the Nominatim usage policy).
-
-Reset the database: `php artisan migrate:fresh` (add `--seed` together with `SEED_DEMO=true` to load the demo data again).
-
-## 6. Running the tests
-
-Tests use an in-memory SQLite database (see `phpunit.xml`), so MySQL is not touched, and the external APIs are faked with `Http::fake()`, so no internet is needed.
-
-```bash
-php artisan test
-# or
-composer test
-# a single file / test
-php artisan test tests/Feature/TrackingApiTest.php
+php artisan test                                   # whole suite (or: composer test)
+php artisan test tests/Feature/TrackingApiTest.php # one file
 php artisan test --filter=test_events_must_be_in_chronological_order
 ```
 
-Current result: **179 tests, 5117 assertions, all passing** (unit + feature: authentication, authorization, lifecycle, tracking rules, ETA rules, exceptions, external APIs, dashboard, pages). The same suite runs on every push in GitHub Actions. More in [`docs/TESTING.md`](docs/TESTING.md).
+Result: **179 tests, 5117 assertions, all passing**. The same suite runs on every push in GitHub Actions.
+Coverage: authentication, authorization, lifecycle, tracking rules, ETA rules, exceptions, external APIs, dashboard,
+locales and pages. More in [`docs/TESTING.md`](docs/TESTING.md).
 
-## 7. REST API
+## Architecture
 
-Base URL `/api`. Authenticate with `POST /api/login`, then send `Authorization: Bearer <token>` and `Accept: application/json`. Success codes 200/201/204; errors 401, 403, 404, 422 with a consistent JSON format and no stack traces. Full list: [`docs/API.md`](docs/API.md). Import [`postman/CargoTrace.postman_collection.json`](postman/CargoTrace.postman_collection.json) into Postman (run **Auth → Login (admin)** first; it stores the token).
-
-## 8. Architecture and documentation
-
-```
+```text
 Routes / Middleware (auth, role)  →  Controller  →  Form Request (validation + authorize)
-                                        │
-                                        ▼
-                                   Service layer  →  Eloquent models  →  MySQL
+                                          │
+                                          ▼
+                                    Service layer  →  Eloquent models  →  MySQL
    ShipmentService · TrackingService · EtaService · ExceptionService · DashboardService
    AuditService · NotificationService · GeocodingService · WeatherService
 ```
 
-Controllers stay thin; business rules (lifecycle, ETA, exceptions, audit, notifications) live in `app/Services`. Web pages (Blade) and the REST API share the same services, requests and policies.
+Controllers stay thin; all business rules (lifecycle, ETA, exceptions, audit, notifications) live in
+`app/Services`. The Blade web pages and the REST API share the same services, requests and policies.
+
+### Documentation
 
 | Document | Content |
 |---|---|
-| [`docs/ERD.md`](docs/ERD.md) | Entity relationship diagram and cardinality |
-| [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) | Tables and columns |
+| [`MANUAL_INSTALASI.md`](MANUAL_INSTALASI.md) | Installation guide in Bahasa Indonesia |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layers, services, authorization matrix, business rules |
-| [`docs/API.md`](docs/API.md) | REST API endpoints, error format, examples |
-| [`docs/TESTING.md`](docs/TESTING.md) | Automated tests, Postman checks, manual UI checklist, demo script |
+| [`docs/API.md`](docs/API.md) | REST endpoints, error format, examples |
+| [`docs/ERD.md`](docs/ERD.md) | Entity relationship diagram |
+| [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) | Tables and columns |
+| [`docs/TESTING.md`](docs/TESTING.md) | Automated tests, Postman checks, manual checklist, demo script |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Environment variables and deployment steps |
 | [`docs/ATTRIBUTION.md`](docs/ATTRIBUTION.md) | AI assistance, libraries, APIs and tools |
 
-## 9. Security
+## Deployment
 
-Hashed passwords, CSRF protection, XSS-safe Blade escaping, mass-assignment protection (status, delay fields and `created_by` are not fillable), validation in form requests, authorization on the server for every route and endpoint (middleware + policies), a whitelist for sorting, rate-limited login/register, API errors without stack traces, and `.env` / API keys kept out of Git (`.env.example` only).
+In short: set `APP_ENV=production`, `APP_DEBUG=false`, a real `APP_URL` and the database variables; run
+`composer install --no-dev -o` and `php artisan migrate --force`; point the web root to `public/`; use HTTPS and add
+the scheduler to cron. A `Dockerfile` and `docker-compose.yml` are included. Full guide:
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and section F of [`MANUAL_INSTALASI.md`](MANUAL_INSTALASI.md).
 
-## 10. Group scenario / configuration
+## Security
 
-Delay rules can be adapted per scenario without code changes:
+Hashed passwords, CSRF protection, XSS-safe Blade escaping, mass-assignment protection (status, delay fields and
+`created_by` are not fillable), validation in form requests, server-side authorization on every route and endpoint,
+a whitelist for sorting, rate-limited login and registration, API errors without stack traces, and secrets kept out
+of Git (`.env` is ignored; only `.env.example` is committed).
 
-```
-DELAY_LOW_MAX_HOURS=6
-DELAY_MEDIUM_MAX_HOURS=24
-DELAY_THRESHOLD_HOURS=12
-```
+## Known limitations and future work
 
-then run `php artisan config:clear`. They are read-only inside the app (**Admin → Delay rule**). Carriers and locations are editable in the app.
-
-## 11. Deployment
-
-See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). In short: set `APP_ENV=production`, `APP_DEBUG=false`, a real `APP_URL` and the database variables; run `composer install --no-dev -o` and `php artisan migrate --force`; point the web root to `public/`; use HTTPS. A `Dockerfile` and `docker-compose.yml` are included (`docker compose up --build`, then http://localhost:8080).
-
-## 12. Known limitations
+**Limitations**
 
 * Seeded positions are linear interpolations between origin and destination, not real shipping lanes.
 * No real carrier, port or customs integrations, payments, GPS streaming or AI/ML (out of scope by design).
 * Weather is informational only and is never used to calculate delays.
-* E-mail notifications are optional and off by default; with `MAIL_MAILER=log` they only appear in `storage/logs`.
-* Tailwind is loaded through its CDN script (fine for a demo; compile it for a real production site).
-* The public Nominatim server has a strict usage policy (about 1 request per second); do not bulk geocode.
+* E-mail notifications are optional; with `MAIL_MAILER=log` they only appear in `storage/logs`.
+* Tailwind is loaded from its CDN script, which is fine for a demo but should be compiled for production.
+* The public Nominatim server allows about one request per second; do not bulk geocode.
 * Notification and audit texts are stored in the language that was active when they were created.
 
-## 13. Future work
+**Future work**
 
-* Compile Tailwind with a build step and add caching/queues for production.
+* Compile Tailwind with a build step; add caching and queues.
 * Real carrier tracking integrations (webhooks) and shipping-lane routing.
-* Browser-level (end-to-end) tests and API rate limits per user.
-* Per-organisation customers, file attachments (documents, photos) on exceptions, and PDF export.
+* End-to-end browser tests and per-user API rate limits.
+* Per-organisation customers, file attachments on exceptions and PDF export.
 
-## 14. AI assistance and attribution
+## AI assistance and attribution
 
-This project was developed with the help of **Claude (Anthropic)** as the only AI assistant; no other AI tool was used. Claude helped write and extend the code, tests, translations and documentation from the course brief and the author's instructions; the author ran, tested and deployed the application and can explain the code. The full list of AI tools, libraries, APIs and development tools is in [`docs/ATTRIBUTION.md`](docs/ATTRIBUTION.md).
+This project was developed with the help of **Claude (Anthropic)** as the only AI assistant. Claude helped write and
+extend the code, tests, translations and documentation from the course brief and the author's instructions; the
+author ran, tested and deployed the application and can explain the code. No AI or machine-learning feature runs
+inside the application. The full list of tools, libraries and APIs is in [`docs/ATTRIBUTION.md`](docs/ATTRIBUTION.md).
 
-## 15. License
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; weather by
+[Open-Meteo](https://open-meteo.com/).
 
-MIT, see [`LICENSE`](LICENSE).
+## Author and license
+
+Created by **Syfa Zahraini**, [@syfazahraini](https://github.com/syfazahraini).
+Released under the MIT License, see [`LICENSE`](LICENSE).
