@@ -38,6 +38,7 @@ class ShipmentRequestController extends Controller
 
         return view('requests.create', [
             'region' => $region,
+            'locations' => \App\Models\Location::orderBy('name')->get(),
             'sameRegion' => $sameRegion,
             'otherRegions' => $operators->reject(fn ($o) => $sameRegion->contains('id', $o->id))->values(),
         ]);
@@ -46,6 +47,11 @@ class ShipmentRequestController extends Controller
     public function store(Request $request): RedirectResponse
     {
         abort_unless($request->user()->isCustomer(), 403);
+
+        // A known origin location decides the transport mode.
+        if ($origin = \App\Models\Location::where('name', (string) $request->input('origin_text'))->first()) {
+            $request->merge(['transport_mode' => $origin->impliedMode()]);
+        }
 
         $data = $request->validate([
             'operator_id' => ['required', Rule::exists('users', 'id')->where(fn ($q) => $q->where('role', 'operator')->where('is_active', true))],

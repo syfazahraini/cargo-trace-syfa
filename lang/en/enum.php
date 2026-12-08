@@ -29,4 +29,5 @@ return [
     'REJECTED' => 'Rejected',
     'REQUEST' => 'Request',
     'PROCESSING' => 'In process',
+    'AWAITING_DEPARTURE' => 'Not departed yet', 'DEPARTED' => 'Departed', 'ARRIVED_TRANSIT' => 'Arrived at transit point', 'ARRIVED_DESTINATION' => 'Arrived at destination',
 ];

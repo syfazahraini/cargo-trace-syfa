@@ -466,5 +466,7 @@
     "to": "至",
     "you": "您",
     "← All shipments": "← 全部货运",
-    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "已超过预计到达时间但尚未送达。等待操作员更新。"
+    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "已超过预计到达时间但尚未送达。等待操作员更新。",
+    "Update on :number: :event": ":number 更新：:event",
+    "No progress update in the last 24 hours.": "过去24小时内没有更新。"
 }

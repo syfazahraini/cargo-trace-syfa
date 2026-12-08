@@ -44,4 +44,5 @@ return [
     'REJECTED' => '却下済み',
     'REQUEST' => 'リクエスト',
     'PROCESSING' => '処理中',
+    'AWAITING_DEPARTURE' => '未出発', 'DEPARTED' => '出発済み', 'ARRIVED_TRANSIT' => '中継地点に到着', 'ARRIVED_DESTINATION' => '目的地に到着',
 ];

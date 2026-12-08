@@ -77,6 +77,7 @@ class TrackingService
             );
 
             $this->shipments->refreshDelay($shipment, $actor);
+            $this->shipments->notifyProgress($shipment, $event->event_type, $actor, $data['description'] ?? null);
             $this->audit->log($actor, 'tracking.added', $event, null, [], [
                 'shipment_id' => $shipment->id, 'event_type' => $event->event_type, 'occurred_at' => $occurredAt->toDateTimeString(),
             ]);

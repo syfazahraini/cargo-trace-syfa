@@ -13,6 +13,9 @@
 <header class="mb-4 flex flex-wrap items-center gap-3">
     <h1 class="flex-1 font-display text-3xl font-bold">{{ __('Shipments') }}</h1>
     <a href="{{ route('shipments.export', request()->query()) }}" class="flex min-h-[44px] items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold">{{ __('Export CSV') }}</a>
+    @if (auth()->user()->isCustomer())
+        <a href="{{ route('requests.create') }}" class="flex min-h-[44px] items-center rounded-xl bg-ink px-4 text-sm font-semibold text-white">{{ __('Request a shipment') }}</a>
+    @endif
     @can('create', App\Models\Shipment::class)
         <a href="{{ route('shipments.create') }}" class="flex min-h-[44px] items-center rounded-xl bg-ink px-4 text-sm font-semibold text-white">{{ __('+ New shipment') }}</a>
     @endcan

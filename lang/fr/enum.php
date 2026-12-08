@@ -44,4 +44,5 @@ return [
     'REJECTED' => 'Refusée',
     'REQUEST' => 'Demande',
     'PROCESSING' => 'En cours de traitement',
+    'AWAITING_DEPARTURE' => 'Pas encore parti', 'DEPARTED' => 'Parti', 'ARRIVED_TRANSIT' => 'Arrivé au point de transit', 'ARRIVED_DESTINATION' => 'Arrivé à destination',
 ];

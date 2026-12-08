@@ -466,5 +466,7 @@
     "to": "إلى",
     "you": "أنت",
     "← All shipments": "→ كل الشحنات",
-    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "تجاوزت الشحنة موعد الوصول المقدر ولم تُسلَّم بعد. بانتظار تحديث من المشغّل."
+    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "تجاوزت الشحنة موعد الوصول المقدر ولم تُسلَّم بعد. بانتظار تحديث من المشغّل.",
+    "Update on :number: :event": "تحديث :number: :event",
+    "No progress update in the last 24 hours.": "لا يوجد تحديث خلال آخر 24 ساعة."
 }

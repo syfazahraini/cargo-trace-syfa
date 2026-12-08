@@ -11,6 +11,16 @@ class Location extends Model
 
     public const TYPES = ['PORT', 'AIRPORT', 'WAREHOUSE', 'CITY'];
 
+    /** Transport mode implied by the ORIGIN location type. The destination does not affect it. */
+    public function impliedMode(): string
+    {
+        return match ($this->type) {
+            'AIRPORT' => 'AIR',
+            'PORT' => 'SEA',
+            default => 'LAND',
+        };
+    }
+
     protected $fillable = ['name', 'type', 'city', 'country', 'latitude', 'longitude'];
 
     protected function casts(): array

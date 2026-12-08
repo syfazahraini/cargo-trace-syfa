@@ -466,5 +466,7 @@
     "to": "a",
     "you": "você",
     "← All shipments": "← Todas as remessas",
-    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "A chegada estimada já passou e ainda não foi entregue. Aguardando atualização do operador."
+    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "A chegada estimada já passou e ainda não foi entregue. Aguardando atualização do operador.",
+    "Update on :number: :event": "Atualização de :number: :event",
+    "No progress update in the last 24 hours.": "Sem atualizações nas últimas 24 horas."
 }

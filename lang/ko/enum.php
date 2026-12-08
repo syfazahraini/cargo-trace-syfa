@@ -44,4 +44,5 @@ return [
     'REJECTED' => '거절됨',
     'REQUEST' => '요청',
     'PROCESSING' => '처리 중',
+    'AWAITING_DEPARTURE' => '출발 전', 'DEPARTED' => '출발함', 'ARRIVED_TRANSIT' => '경유지 도착', 'ARRIVED_DESTINATION' => '목적지 도착',
 ];

@@ -145,6 +145,9 @@
         <div class="rounded-2xl p-5 {{ $delay['is_delayed'] ? 'bg-[#FBE9E4]' : 'bg-[#E8F3E4]' }}">
             <h2 class="mb-1 font-display text-lg font-bold">{{ __('ETA & delay') }}</h2>
             <p class="text-sm">{{ $delay['reason'] }}</p>
+            @if (! $shipment->status->isTerminal() && $shipment->trackingEvents()->where('occurred_at', '>=', now()->subDay())->doesntExist())
+                <p class="mt-2 text-sm font-semibold text-amber-800">{{ __('No progress update in the last 24 hours.') }}</p>
+            @endif
             @if (! $shipment->status->isTerminal() && ($shipment->estimated_arrival_at ?? $shipment->expected_arrival_at)->isPast())
                 <p class="mt-2 text-sm font-semibold text-red-800">{{ __('Past the estimated arrival and not delivered yet. Waiting for an operator update.') }}</p>
             @endif
@@ -181,7 +184,7 @@
                     <h2 class="font-display text-lg font-bold">{{ __('Add tracking event') }}</h2>
                     <label class="block text-sm font-medium">{{ __('Event type') }}
                         <select name="event_type" required class="{{ $input }}">
-                            @foreach (App\Models\TrackingEvent::types() as $t)<option value="{{ $t }}" @selected(old('event_type') === $t)>{{ App\Support\Label::of($t) }}</option>@endforeach
+                            @foreach (array_diff(App\Models\TrackingEvent::types(), $shipment->transport_mode->value === 'SEA' ? [] : ['DEPARTED_PORT', 'ARRIVED_PORT']) as $t)<option value="{{ $t }}" @selected(old('event_type') === $t)>{{ App\Support\Label::of($t) }}</option>@endforeach
                         </select>
                     </label>
                     <label class="block text-sm font-medium">{{ __('Occurred at') }}

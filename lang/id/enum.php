@@ -29,4 +29,5 @@ return [
     'REJECTED' => 'Ditolak',
     'REQUEST' => 'Permintaan',
     'PROCESSING' => 'Diproses',
+    'AWAITING_DEPARTURE' => 'Belum berangkat', 'DEPARTED' => 'Sudah berangkat', 'ARRIVED_TRANSIT' => 'Tiba di titik transit', 'ARRIVED_DESTINATION' => 'Sudah sampai di tujuan',
 ];

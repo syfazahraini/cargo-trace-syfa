@@ -130,6 +130,13 @@ class ShipmentService
      * Move a shipment to a new status. The lifecycle is enforced here (backend), never in the UI only:
      * CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED (CANCELLED only before pickup).
      */
+    /** Tell the customer, operator and admins (except the actor) about a progress update. */
+    public function notifyProgress(Shipment $shipment, string $event, User $actor, ?string $note = null): void
+    {
+        $title = __('Update on :number: :event', ['number' => $shipment->shipment_number, 'event' => Label::of($event)]);
+        $this->notifications->notifyStakeholders($shipment, 'STATUS', $title, $note ?: $title, $actor);
+    }
+
     public function changeStatus(Shipment $shipment, ShipmentStatus $to, User $actor, ?Carbon $at = null, bool $recordEvent = true): Shipment
     {
         $from = $shipment->status;
@@ -159,6 +166,7 @@ class ShipmentService
 
         if ($recordEvent) {
             $this->recordEvent($shipment, $to->value, $at, __('Status changed from :from to :to.', ['from' => Label::of($from), 'to' => Label::of($to)]), $actor);
+            $this->notifyProgress($shipment, $to->value, $actor);
         }
 
         $this->audit->log($actor, 'shipment.status_changed', $shipment, null, ['status' => $from->value], ['status' => $to->value]);

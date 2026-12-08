@@ -87,9 +87,13 @@ class ShipmentController extends Controller
         // "Create shipment from this request": pre-fill the form with what the customer asked for.
         if ($request->filled('request')) {
             $fromRequest = $this->pendingRequestFor($request, $request->integer('request'));
+            $origin = \App\Models\Location::where('name', $fromRequest->origin_text)->first();
+            $destination = \App\Models\Location::where('name', $fromRequest->destination_text)->first();
             $shipment = new Shipment([
+                'origin_id' => $origin?->id,
+                'destination_id' => $destination?->id,
                 'customer_id' => $fromRequest->customer_id,
-                'transport_mode' => $fromRequest->transport_mode->value,
+                'transport_mode' => $origin?->impliedMode() ?? $fromRequest->transport_mode->value,
                 'cargo_type' => $fromRequest->cargo_type,
                 'weight_kg' => $fromRequest->weight_kg,
                 'volume_cbm' => $fromRequest->volume_cbm,

@@ -466,5 +466,7 @@
     "to": "sampai",
     "you": "Anda",
     "← All shipments": "← Semua pengiriman",
-    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "Sudah melewati perkiraan tiba dan belum sampai. Menunggu pembaruan dari operator."
+    "Past the estimated arrival and not delivered yet. Waiting for an operator update.": "Sudah melewati perkiraan tiba dan belum sampai. Menunggu pembaruan dari operator.",
+    "Update on :number: :event": "Pembaruan :number: :event",
+    "No progress update in the last 24 hours.": "Belum ada pembaruan dalam 24 jam terakhir."
 }

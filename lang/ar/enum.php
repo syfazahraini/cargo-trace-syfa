@@ -44,4 +44,5 @@ return [
     'REJECTED' => 'مرفوض',
     'REQUEST' => 'طلب',
     'PROCESSING' => 'قيد المعالجة',
+    'AWAITING_DEPARTURE' => 'لم تغادر بعد', 'DEPARTED' => 'غادرت', 'ARRIVED_TRANSIT' => 'وصلت إلى نقطة العبور', 'ARRIVED_DESTINATION' => 'وصلت إلى الوجهة',
 ];

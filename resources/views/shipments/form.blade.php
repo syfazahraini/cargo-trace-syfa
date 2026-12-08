@@ -44,7 +44,7 @@
         <label class="text-sm font-medium">{{ __('Origin') }}
             <select name="origin_id" required class="{{ $input }}">
                 <option value="">{{ __('Select origin') }}</option>
-                @foreach ($locations as $l)<option value="{{ $l->id }}" @selected(old('origin_id', $shipment->origin_id) == $l->id)>{{ $l->name }} ({{ $l->country }})</option>@endforeach
+                @foreach ($locations as $l)<option value="{{ $l->id }}" data-mode="{{ $l->impliedMode() }}" @selected(old('origin_id', $shipment->origin_id) == $l->id)>{{ $l->name }} ({{ $l->country }})</option>@endforeach
             </select>
         </label>
         <label class="text-sm font-medium">{{ __('Destination') }}
@@ -122,6 +122,10 @@
 
 @push('scripts')
 <script>
+document.querySelector('[name="origin_id"]').addEventListener('change', (e) => {
+    const mode = e.target.selectedOptions[0].dataset.mode;
+    if (mode) document.querySelector('[name="transport_mode"]').value = mode;
+});
 document.getElementById('addItem').addEventListener('click', () => {
     const box = document.getElementById('items');
     const i = box.children.length;

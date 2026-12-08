@@ -44,4 +44,5 @@ return [
     'REJECTED' => '已拒绝',
     'REQUEST' => '申请',
     'PROCESSING' => '处理中',
+    'AWAITING_DEPARTURE' => '尚未出发', 'DEPARTED' => '已出发', 'ARRIVED_TRANSIT' => '已到达中转点', 'ARRIVED_DESTINATION' => '已到达目的地',
 ];
