@@ -25,10 +25,10 @@ class ShipmentPolicy
         return $user->isStaff() || $shipment->customer_id === $user->id;
     }
 
-    /** Shipments are created by logistics operators. Administrators monitor everything and can correct or delete any shipment. */
+    /** Shipments can be created by administrators and logistics operators. */
     public function create(User $user): bool
     {
-        return $user->is_active && $user->isOperator();
+        return $user->is_active && ($user->isAdmin() || $user->isOperator());
     }
 
     public function update(User $user, Shipment $shipment): bool
