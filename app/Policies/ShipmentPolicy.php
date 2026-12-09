@@ -6,7 +6,8 @@ use App\Models\Shipment;
 use App\Models\User;
 
 /**
- * Admin: everything. Operator: view all, create, and manage shipments assigned to / created by them.
+ * Admin: monitors all shipments and can correct or delete them, but cannot create shipments.
+ * Operator: view all, create, and manage shipments assigned to / created by them.
  * Customer: only view their own shipments.
  */
 class ShipmentPolicy
@@ -25,10 +26,10 @@ class ShipmentPolicy
         return $user->isStaff() || $shipment->customer_id === $user->id;
     }
 
-    /** Shipments can be created by administrators and logistics operators. */
+    /** Shipments can only be created by logistics operators; administrators monitor, correct or delete shipments. */
     public function create(User $user): bool
     {
-        return $user->is_active && ($user->isAdmin() || $user->isOperator());
+        return $user->is_active && $user->isOperator();
     }
 
     public function update(User $user, Shipment $shipment): bool

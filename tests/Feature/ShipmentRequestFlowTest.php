@@ -64,6 +64,20 @@ class ShipmentRequestFlowTest extends TestCase
             ->assertSee('Rina — Medan');
     }
 
+    public function test_the_request_form_lists_every_location_in_both_selects(): void
+    {
+        $customer = $this->customer();
+        User::factory()->operator()->create();
+        \App\Models\Location::factory()->create(['name' => 'Pelabuhan Alfa']);
+        \App\Models\Location::factory()->create(['name' => 'Bandara Beta']);
+
+        $this->actingAs($customer)->get('/requests/create')->assertOk()
+            ->assertSee('name="origin_text"', false)
+            ->assertSee('name="destination_text"', false)
+            ->assertSee('Pelabuhan Alfa')
+            ->assertSee('Bandara Beta');
+    }
+
     public function test_only_active_operators_can_be_chosen(): void
     {
         $customer = $this->customer();

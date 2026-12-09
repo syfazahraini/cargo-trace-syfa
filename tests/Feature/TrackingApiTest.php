@@ -32,6 +32,33 @@ class TrackingApiTest extends TestCase
         $this->assertSame('BOOKED', $shipment->fresh()->status->value);
     }
 
+    public function test_milestone_event_appears_in_timeline_and_moves_status_when_allowed(): void
+    {
+        $operator = $this->operator();
+        $shipment = $this->makeShipment(['operator_id' => $operator->id, 'status' => 'PICKED_UP']);
+        Sanctum::actingAs($operator);
+
+        $this->postJson("/api/shipments/{$shipment->id}/tracking", $this->event('OUT_FOR_DELIVERY', now()->subHour(), ['description' => 'Kurir berangkat']))
+            ->assertCreated()
+            ->assertJsonPath('data.event_type', 'OUT_FOR_DELIVERY');
+
+        $this->assertSame('IN_TRANSIT', $shipment->fresh()->status->value);
+        $this->assertDatabaseHas('tracking_events', ['shipment_id' => $shipment->id, 'event_type' => 'OUT_FOR_DELIVERY']);
+    }
+
+    public function test_held_milestone_appears_in_timeline_without_moving_status(): void
+    {
+        $shipment = $this->makeShipment(['status' => 'IN_TRANSIT']);
+        Sanctum::actingAs($this->admin());
+
+        $this->postJson("/api/shipments/{$shipment->id}/tracking", $this->event('HELD', now()->subHour(), ['description' => 'Berhenti karena cuaca']))
+            ->assertCreated()
+            ->assertJsonPath('data.event_type', 'HELD');
+
+        $this->assertSame('IN_TRANSIT', $shipment->fresh()->status->value);
+        $this->assertDatabaseHas('tracking_events', ['shipment_id' => $shipment->id, 'event_type' => 'HELD']);
+    }
+
     public function test_the_full_lifecycle_can_be_walked_in_order(): void
     {
         $admin = $this->admin();

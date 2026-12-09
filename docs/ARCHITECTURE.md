@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
     Browser[Browser: Blade + Tailwind + Fetch + Leaflet + Chart.js] -->|HTTP session| Web[routes/web.php]
-    Postman[Postman / API client] -->|Bearer token| Api[routes/api.php]
+    Postman[Postman / API client] -->|Bearer <redacted>| Api[routes/api.php]
     Web --> MW[Middleware: auth, role]
     Api --> MW2[Middleware: auth:sanctum, role, throttle]
     MW --> C[Controllers]
@@ -53,6 +53,8 @@ flowchart LR
 | Carriers / locations: read | yes | yes | no |
 | Carriers / locations: write, users, delay rule (read-only view), audit log | yes | no | no |
 | Dashboard | all data | all data | own data |
+
+Administrators monitor all shipments and can correct or delete them, but cannot create shipments — only operators create shipments. This is enforced by `ShipmentPolicy::create()` (operator-only), which also hides the “+ New shipment” button and blocks `GET /shipments/create` and the API create endpoint for admins.
 
 ## Business rules at a glance
 

@@ -31,4 +31,5 @@ return [
     'PROCESSING' => 'In process',
     'AWAITING_DEPARTURE' => 'Not departed yet', 'DEPARTED' => 'Departed', 'ARRIVED_TRANSIT' => 'Arrived at transit point', 'ARRIVED_DESTINATION' => 'Arrived at destination',
     'AT_AIRPORT' => 'At the airport', 'AT_SORTING_CENTER' => 'At the sorting center', 'EN_ROUTE' => 'On the way',
+    'HELD' => 'Held due to a problem', 'OUT_FOR_DELIVERY' => 'Out for delivery',
 ];

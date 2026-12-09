@@ -205,7 +205,7 @@
                     <label class="block text-sm font-medium">{{ __('New estimated arrival (optional)') }}
                         <input type="datetime-local" name="estimated_arrival_at" class="{{ $input }}">
                     </label>
-                    <p class="text-xs text-muted">{{ __('Choosing a status event (e.g. BOOKED) also moves the shipment status, if the transition is allowed.') }}</p>
+                    <p class="text-xs text-muted">{{ __('Choosing a status event (e.g. BOOKED) also moves the shipment status, if the transition is allowed.') }} {{ __('Milestone events (e.g. Departed, Out for delivery, Held) always appear in the timeline, but only status events move the status badge.') }}</p>
                     <button class="min-h-[44px] w-full rounded-xl bg-ink text-sm font-semibold text-white">{{ __('Add event') }}</button>
                 </form>
             @endunless

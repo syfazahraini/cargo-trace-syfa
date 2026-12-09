@@ -46,4 +46,5 @@ return [
     'PROCESSING' => 'En cours de traitement',
     'AWAITING_DEPARTURE' => 'Pas encore parti', 'DEPARTED' => 'Parti', 'ARRIVED_TRANSIT' => 'Arrivé au point de transit', 'ARRIVED_DESTINATION' => 'Arrivé à destination',
     'AT_AIRPORT' => 'À l’aéroport', 'AT_SORTING_CENTER' => 'Au centre de tri', 'EN_ROUTE' => 'En route',
+    'HELD' => 'Retenu en raison d\'un problème', 'OUT_FOR_DELIVERY' => 'En cours de livraison',
 ];

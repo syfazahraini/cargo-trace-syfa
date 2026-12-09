@@ -46,4 +46,5 @@ return [
     'PROCESSING' => 'قيد المعالجة',
     'AWAITING_DEPARTURE' => 'لم تغادر بعد', 'DEPARTED' => 'غادرت', 'ARRIVED_TRANSIT' => 'وصلت إلى نقطة العبور', 'ARRIVED_DESTINATION' => 'وصلت إلى الوجهة',
     'AT_AIRPORT' => 'في المطار', 'AT_SORTING_CENTER' => 'في مركز الفرز', 'EN_ROUTE' => 'في الطريق',
+    'HELD' => 'متوقف بسبب مشكلة', 'OUT_FOR_DELIVERY' => 'قيد التوصيل',
 ];

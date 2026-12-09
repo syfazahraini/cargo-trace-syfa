@@ -72,6 +72,7 @@ class ExceptionService
     {
         return DB::transaction(function () use ($exception, $data, $actor) {
             $old = ['status' => $exception->status->value, 'severity' => $exception->severity->value];
+            $statusChanged = false;
 
             if (isset($data['status'])) {
                 $to = ExceptionStatus::from($data['status']);
@@ -86,6 +87,7 @@ class ExceptionService
                     }
 
                     $exception->status = $to;
+                    $statusChanged = true;
 
                     if ($to === ExceptionStatus::RESOLVED) {
                         $exception->resolved_at = now();
@@ -111,6 +113,21 @@ class ExceptionService
             ]);
 
             $shipment = $exception->shipment;
+
+            // A status change also appears on the shipment timeline (mirroring report()),
+            // so "kendala sudah diatasi" is visible in the timeline, not only in the audit log.
+            if ($statusChanged) {
+                $note = $exception->resolution_note ?: $exception->description;
+                $description = $exception->status === ExceptionStatus::RESOLVED
+                    ? __('Exception :type resolved: :note', ['type' => Label::of($exception->type), 'note' => $note ?: Label::of($exception->type)])
+                    : __('Exception :type is now :status.', ['type' => Label::of($exception->type), 'status' => Label::of($exception->status)]);
+
+                $this->shipments->recordEvent(
+                    $shipment, $exception->type->value, now(), $description,
+                    $actor, $shipment->lastKnownPosition() + ['is_exception' => true]
+                );
+            }
+
             $this->notifications->notifyCustomer(
                 $shipment, 'EXCEPTION',
                 __('Exception update on :number', ['number' => $shipment->shipment_number]),

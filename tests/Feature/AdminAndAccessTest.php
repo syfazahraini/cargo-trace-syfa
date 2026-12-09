@@ -74,6 +74,13 @@ class AdminAndAccessTest extends TestCase
         $this->actingAs($customer)->get('/shipments/create')->assertForbidden();
     }
 
+    public function test_only_operators_can_open_the_create_shipment_page(): void
+    {
+        $this->actingAs($this->admin())->get('/shipments/create')->assertForbidden();
+        $this->actingAs($this->customer())->get('/shipments/create')->assertForbidden();
+        $this->actingAs($this->operator())->get('/shipments/create')->assertOk();
+    }
+
     public function test_operator_cannot_change_carriers_or_users_through_web_routes(): void
     {
         $operator = $this->operator();

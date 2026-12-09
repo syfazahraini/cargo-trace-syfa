@@ -46,4 +46,5 @@ return [
     'PROCESSING' => '처리 중',
     'AWAITING_DEPARTURE' => '출발 전', 'DEPARTED' => '출발함', 'ARRIVED_TRANSIT' => '경유지 도착', 'ARRIVED_DESTINATION' => '목적지 도착',
     'AT_AIRPORT' => '공항에 있음', 'AT_SORTING_CENTER' => '분류 센터에 있음', 'EN_ROUTE' => '이동 중',
+    'HELD' => '문제로 보류 중', 'OUT_FOR_DELIVERY' => '배송 중',
 ];

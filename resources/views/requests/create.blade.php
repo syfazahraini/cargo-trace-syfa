@@ -29,8 +29,18 @@
                 @endif
             </select>
         </label>
-        <label class="text-sm font-medium">{{ __('Origin (city or place)') }}<input name="origin_text" list="places" autocomplete="off" required maxlength="150" value="{{ old('origin_text') }}" class="{{ $input }}"></label>
-        <label class="text-sm font-medium">{{ __('Destination (city or place)') }}<input name="destination_text" list="places" autocomplete="off" required maxlength="150" value="{{ old('destination_text') }}" class="{{ $input }}"></label>
+        <label class="text-sm font-medium">{{ __('Origin (city or place)') }}
+            <select name="origin_text" required class="{{ $input }}">
+                <option value="">{{ __('Select origin') }}</option>
+                @foreach ($locations as $l)<option value="{{ $l->name }}" data-mode="{{ $l->impliedMode() }}" @selected(old('origin_text') === $l->name)>{{ $l->name }}</option>@endforeach
+            </select>
+        </label>
+        <label class="text-sm font-medium">{{ __('Destination (city or place)') }}
+            <select name="destination_text" required class="{{ $input }}">
+                <option value="">{{ __('Select destination') }}</option>
+                @foreach ($locations as $l)<option value="{{ $l->name }}" data-mode="{{ $l->impliedMode() }}" @selected(old('destination_text') === $l->name)>{{ $l->name }}</option>@endforeach
+            </select>
+        </label>
         <label class="text-sm font-medium">{{ __('Transport mode') }}
             <select name="transport_mode" required class="{{ $input }}">
                 @foreach (App\Enums\TransportMode::cases() as $m)<option value="{{ $m->value }}" @selected(old('transport_mode') === $m->value)>{{ App\Support\Label::of($m->value) }}</option>@endforeach
@@ -47,11 +57,10 @@
         <label class="text-sm font-medium">{{ __('Preferred departure date') }}<input type="date" name="preferred_departure_date" min="{{ now()->toDateString() }}" value="{{ old('preferred_departure_date') }}" class="{{ $input }}"></label>
         <label class="text-sm font-medium sm:col-span-2 lg:col-span-3">{{ __('Notes') }}<textarea name="notes" rows="3" maxlength="1000" class="{{ $input }}">{{ old('notes') }}</textarea></label>
     </div>
-    <datalist id="places">@foreach ($locations as $l)<option value="{{ $l->name }}" data-mode="{{ $l->impliedMode() }}"></option>@endforeach</datalist>
     <script>
-        document.querySelector('[name="origin_text"]').addEventListener('input', (e) => {
-            const match = [...document.querySelectorAll('#places option')].find((o) => o.value === e.target.value);
-            if (match) document.querySelector('[name="transport_mode"]').value = match.dataset.mode;
+        document.querySelector('[name="origin_text"]').addEventListener('change', (e) => {
+            const match = e.target.selectedOptions[0];
+            if (match && match.dataset.mode) document.querySelector('[name="transport_mode"]').value = match.dataset.mode;
         });
     </script>
     <div class="flex gap-2">

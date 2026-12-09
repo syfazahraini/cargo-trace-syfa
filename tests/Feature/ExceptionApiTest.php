@@ -60,6 +60,21 @@ class ExceptionApiTest extends TestCase
         $this->assertSame($admin->id, \App\Models\ShipmentException::find($id)->resolved_by);
     }
 
+    public function test_resolving_an_exception_adds_a_timeline_entry(): void
+    {
+        $shipment = $this->makeShipment(['status' => 'IN_TRANSIT']);
+        Sanctum::actingAs($this->admin());
+
+        $id = $this->postJson("/api/shipments/{$shipment->id}/exceptions", ['type' => 'WEATHER_DELAY', 'severity' => 'LOW'])->json('data.id');
+
+        $this->patchJson("/api/exceptions/{$id}", ['status' => 'RESOLVED', 'resolution_note' => 'Cuaca membaik'])
+            ->assertOk()->assertJsonPath('data.status', 'RESOLVED');
+
+        // Report created one timeline row; resolving creates a second one for the same type.
+        $this->assertEquals(2, $shipment->fresh()->trackingEvents()->where('event_type', 'WEATHER_DELAY')->count());
+        $this->assertDatabaseHas('tracking_events', ['shipment_id' => $shipment->id, 'event_type' => 'WEATHER_DELAY', 'is_exception' => true]);
+    }
+
     public function test_resolved_exceptions_cannot_be_reopened(): void
     {
         $shipment = $this->makeShipment(['status' => 'IN_TRANSIT']);

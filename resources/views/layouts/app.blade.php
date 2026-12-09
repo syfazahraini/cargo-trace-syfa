@@ -76,6 +76,9 @@
     </aside>
 
     <main class="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+        @if (! request()->routeIs('dashboard'))
+            <a href="{{ route('dashboard') }}" class="mb-4 inline-flex min-h-[44px] items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold">← {{ __('Dashboard') }}</a>
+        @endif
         @if (session('status'))
             <div class="mb-4 rounded-xl border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-900" role="status">{{ session('status') }}</div>
         @endif

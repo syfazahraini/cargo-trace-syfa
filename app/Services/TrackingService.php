@@ -49,6 +49,26 @@ class TrackingService
                 ? ShipmentStatus::from($data['status'])
                 : ShipmentStatus::tryFrom($data['event_type']);
 
+            // Milestone events also move the shipment status, but only along the
+            // existing lifecycle: changeStatus() stays the single enforcement
+            // point, so a milestone that would skip a step only creates the
+            // timeline row and leaves the status badge unchanged.
+            // HELD ("Berhenti karena kendala") intentionally maps to no status.
+            if ($status === null) {
+                $milestoneStatus = [
+                    'DEPARTED' => ShipmentStatus::IN_TRANSIT,
+                    'DEPARTED_PORT' => ShipmentStatus::IN_TRANSIT,
+                    'ARRIVED_TRANSIT' => ShipmentStatus::IN_TRANSIT,
+                    'EN_ROUTE' => ShipmentStatus::IN_TRANSIT,
+                    'OUT_FOR_DELIVERY' => ShipmentStatus::IN_TRANSIT,
+                    'ARRIVED_DESTINATION' => ShipmentStatus::DELIVERED,
+                ][$data['event_type']] ?? null;
+
+                if ($milestoneStatus !== null && $milestoneStatus !== $shipment->status && $shipment->status->canTransitionTo($milestoneStatus)) {
+                    $status = $milestoneStatus;
+                }
+            }
+
             if ($status !== null && $status !== $shipment->status) {
                 $this->shipments->changeStatus($shipment, $status, $actor, $occurredAt, false);
             }
